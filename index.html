@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannat ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Tahoma,sans-serif;
+overflow:hidden;height:100vh;
+background:linear-gradient(135deg,#ffd9e8,#fff0f6,#ffdce9);
+}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;font-size:22px;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-120px) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
+.center{height:100vh;display:flex;justify-content:center;align-items:center}
+.envelope{width:420px;height:280px;position:relative;cursor:pointer;filter:drop-shadow(0 20px 40px rgba(0,0,0,.2))}
+.back{position:absolute;inset:0;background:#f7e4ea;border-radius:18px}
+.front{position:absolute;bottom:0;width:100%;height:65%;background:#f0cdd8;border-radius:0 0 18px 18px;z-index:4}
+.flap{position:absolute;inset:0;background:#e9c2cf;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:1.8s;z-index:7}
+.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#ffe59a,#d4a017);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;z-index:10;transition:.5s}
+.crack{transform:translate(-50%,-50%) scale(1.2) rotate(10deg);opacity:.15}
+.hint{text-align:center;margin-top:20px;color:#7a5661}
+.letter{
+position:fixed;top:50%;left:50%;
+transform:translate(-50%,-50%) scale(.7);
+width:min(1000px,94%);height:90vh;
+background:#fff;border-radius:24px;
+padding:40px;overflow:auto;
+opacity:0;visibility:hidden;
+transition:1.5s;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+.letter.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+h1{font-size:42px;color:#b3173f;text-align:center;margin-bottom:25px}
+#text{font-size:24px;line-height:2.2;white-space:pre-wrap;color:#5c3f47}
+@media(max-width:600px){.envelope{width:320px;height:220px}h1{font-size:30px}#text{font-size:20px}}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<div id="petals"></div>
+
+<div class="center" id="intro">
+<div>
+<div class="envelope" id="env">
+<div class="back"></div>
+<div class="front"></div>
+<div class="flap"></div>
+<div class="seal" id="seal">Jannat</div>
+</div>
+<div class="hint">اضغط على الختم</div>
+</div>
+</div>
+
+<div class="letter" id="letter">
+<h1>إلى قلبي البعيد عني ❤️</h1>
+<div id="text"></div>
+</div>
+
+<script>
+for(let i=0;i<50;i++){
+let p=document.createElement('div');
+p.className='petal';
+p.innerHTML='🌸';
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(6+Math.random()*10)+'s';
+document.getElementById('petals').appendChild(p);
+}
+
+const message=`إلى قلبي البعيد عني!
+متى تعودي إلى مكانك بين ضلوعي؟
+متى يعود صوتكِ ليطمئن بالي بأنني ما زلت حيًا؟
+لماذا لم أولد وأنتِ معي منذ البداية؟ نعم ولدت معيوباً بدون قلب نعم هذا انا.
+كيف استطعت أن أعيش كل هذه المدة وأنتِ بعيد عني وليس في مكانك الطبيعي؟
+لو أن الدنيا أعطتني يومًا أمنية واحدة فقط، واحدة فقط نعم، العالم كلها رح تختار المال والسعادة وامور ثانية بس انا اختار أن أعيش معك منذ البداية وحتى النهاية.
+كيف لي أن أتحمل بعدك أكثر؟ لقد أصبح فراغ صدري ينادي: أين ساكني؟؟
+أصبحت عيناي تفضحاني وهما تترقبان عودتك إلى وطنك الذي كتب الله أن تعيش فيه.
+يوم عودتك إليه هو يوم ميلادي الحقيقي، فلم أكن عائشًا، ولم أكن مولودًا إلا وأنت بداخلي.
+تدرين ليش وجودك مهم بحياتي لان الله أحبني، وضع في القلبي مودة وحب واهتمام كنت دائما اكول منو الي يستحقه. اخترك قلبي وعقلي لأن حبك كان وما زال مثل الطمأنينة الي بيرسلها الله في الأوقات الي احتاج فيها إلى السند، يارب اجعل حبنا خالص لوجهك الكريم، لا اتخربه الدنيا، ولا تباعد بينا القلوب، واجعلنا لبعضنا عونا على طاعتك واجمعنا مع بعض بحلالك ويسر امرنا.
+سامعة فد يوم عن لغة الحب؟ انا حبيتك بكل لغة من لغاته الي هي بحبك من اشاركك تفاصيل صغيرة وكبيرة صارت معي. بحبك لم ارسلك انو عم اكل بحبك لم اشرب القهوة الي كنت ما حبها جد والله. بحبك لم اقره كتاب. بحبك لم اشوف مسلسل كوري او تركي. بحبك وانا اكتبلك الي بقلبي. بحبك وأريد اشاركك تفاصيل يومي الحب عبارة عن مشاركة. مشاركة الحلوة والمرة الصغيرة والكبيرة السهلة والصعبة.
+حبيبي الحب الي بقلبي حرفياً صار كبير وأكبر من ما تتوقعي وأريد احبك بعد أكثر بحب اشوفك سعيدة بحب اتشاركيني تفاصيل يومك حتى أحس روحي انو انا عايش معك.
+انت مصدر السعادة والفرح وراحة البال والعافية والصحة والرزق انت دواء لكل امراضي اروح طبيبي وانتِ موجودة ليش إذا بكلمة منك كلمة شنو! حرف واحد بس برجع طفل صغير عيونه عم تلمع وهو عم يتفرج عليكي وبدو تحضنيه.
+اليوم الي رح انكون بيها لبعض ويرجع قلبي الي هو انتِ لمكنه رح ايكون عيد ميلادي الحقيقي.
+وعد مني رح أبقي احبك وأحب كل تفاصيلك وكل شخصياتك وكلك على بعضك.`;
+
+let started=false;
+env.onclick=()=>{
+if(started)return;
+started=true;
+document.getElementById('music').play().catch(()=>{});
+seal.classList.add('crack');
+setTimeout(()=>seal.style.display='none',500);
+setTimeout(()=>env.classList.add('open'),700);
+setTimeout(()=>{
+intro.style.display='none';
+letter.classList.add('show');
+let i=0;
+(function type(){
+if(i<message.length){
+text.textContent+=message.charAt(i++);
+setTimeout(type,18);
+}
+})();
+},2500);
+};
+</script>
+</body>
+</html>
